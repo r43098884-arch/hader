@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاضر | منصة إدارة الفعاليات والتسجيل الإلكتروني</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="/index.html" class="brand-logo" aria-label="الصفحة الرئيسية لمنصة حاضر">
+        <span class="brand-mark">ح</span>
+        <span>حاضر</span>
+        <span class="brand-sub">للفعاليات</span>
+      </a>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="/index.html" class="nav-link active">الفعاليات القادمة</a>
+        <a href="/admin-login.html" class="nav-link nav-link-cta">بوابة المشرف</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-badge">بوابة الفعاليات والتسجيل الإلكتروني</div>
+      <h1 class="hero-title">اكتشف الفعاليات القادمة واحجز مقعدك في لحظات</h1>
+      <p class="hero-subtitle">
+        منصة حاضر تجمع لك أبرز المؤتمرات، وورش العمل، والملتقيات المهنية بتجربة تسجيل سريعة وموثوقة ورمز تأكيد فوري.
+      </p>
+    </div>
+  </section>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="toolbar-card">
+        <div class="search-input-wrap">
+          <label for="searchInput" class="hidden">ابحث عن فعالية</label>
+          <input
+            type="search"
+            id="searchInput"
+            class="form-control"
+            placeholder="ابحث باسم الفعالية أو المدينة أو الموقع..."
+            autocomplete="off"
+          >
+        </div>
+        <div>
+          <label for="availabilityFilter" class="hidden">تصفية حسب الحالة</label>
+          <select id="availabilityFilter" class="form-control">
+            <option value="all">جميع الفعاليات القادمة</option>
+            <option value="available">متاحة للتسجيل</option>
+            <option value="full">مكتملة العدد</option>
+          </select>
+        </div>
+        <button type="button" id="refreshBtn" class="btn btn-outline">تحديث</button>
+      </div>
+
+      <div class="section-header">
+        <h2 class="section-title">الفعاليات القادمة</h2>
+        <span id="resultsCount" class="results-count"></span>
+      </div>
+
+      <div id="loadingState" class="state-box">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>جاري تحميل الفعاليات القادمة...</p>
+      </div>
+
+      <div id="errorState" class="alert alert-error hidden" role="alert"></div>
+
+      <div id="emptyState" class="state-box hidden">
+        <h3>لا توجد فعاليات مطابقة حالياً</h3>
+        <p>جرّب تعديل كلمات البحث أو تفقّد المنصة لاحقاً لمتابعة الفعاليات الجديدة.</p>
+      </div>
+
+      <div id="eventsGrid" class="events-grid hidden"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>منصة حاضر لإدارة الفعاليات والتسجيل الإلكتروني — جميع الحقوق محفوظة</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

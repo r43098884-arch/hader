@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تفاصيل الفعالية | حاضر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="/index.html" class="brand-logo">
+        <span class="brand-mark">ح</span>
+        <span>حاضر</span>
+        <span class="brand-sub">للفعاليات</span>
+      </a>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="/index.html" class="nav-link">الفعاليات القادمة</a>
+        <a href="/admin-login.html" class="nav-link nav-link-cta">بوابة المشرف</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <a href="/index.html" class="breadcrumb">&rarr; العودة إلى قائمة الفعاليات</a>
+
+      <div id="loadingState" class="state-box">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>جاري تحميل تفاصيل الفعالية...</p>
+      </div>
+
+      <div id="pageError" class="alert alert-error hidden" role="alert"></div>
+
+      <div id="eventContent" class="details-layout hidden">
+        <section class="panel" aria-labelledby="eventTitle">
+          <div class="event-card-top">
+            <h1 id="eventTitle" class="event-detail-title"></h1>
+            <span id="eventStatusBadge" class="badge"></span>
+          </div>
+
+          <p id="eventDescription" class="event-description-full"></p>
+
+          <div class="info-boxes">
+            <div class="info-box">
+              <span class="info-box-label">التاريخ والوقت</span>
+              <span id="eventDate" class="info-box-value"></span>
+            </div>
+            <div class="info-box">
+              <span class="info-box-label">الموقع</span>
+              <span id="eventLocation" class="info-box-value"></span>
+            </div>
+            <div class="info-box">
+              <span class="info-box-label">السعة الكلية</span>
+              <span id="eventCapacity" class="info-box-value"></span>
+            </div>
+            <div class="info-box">
+              <span class="info-box-label">المقاعد المتبقية</span>
+              <span id="eventAvailable" class="info-box-value"></span>
+            </div>
+          </div>
+
+          <div class="seats-progress mt-md">
+            <div class="seats-text">
+              <span>نسبة الإشغال</span>
+              <span id="occupancyText"></span>
+            </div>
+            <div class="progress-track">
+              <div id="occupancyBar" class="progress-fill"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="regHeading">
+          <h2 id="regHeading" class="section-title mb-sm">التسجيل في الفعالية</h2>
+
+          <div id="closedAlert" class="alert alert-warning hidden" role="status"></div>
+          <div id="formError" class="alert alert-error hidden" role="alert"></div>
+
+          <form id="registrationForm" novalidate>
+            <div class="form-group">
+              <label for="nameInput" class="form-label">الاسم الكامل</label>
+              <input
+                type="text"
+                id="nameInput"
+                name="name"
+                class="form-control"
+                placeholder="مثال: سارة عبدالله المحمد"
+                required
+                minlength="2"
+                maxlength="120"
+              >
+              <span id="nameError" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="emailInput" class="form-label">البريد الإلكتروني</label>
+              <input
+                type="email"
+                id="emailInput"
+                name="email"
+                class="form-control"
+                placeholder="name@example.com"
+                dir="ltr"
+                required
+              >
+              <span id="emailError" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="phoneInput" class="form-label">رقم الجوال</label>
+              <input
+                type="tel"
+                id="phoneInput"
+                name="phone"
+                class="form-control"
+                placeholder="0551234567"
+                dir="ltr"
+                required
+              >
+              <span id="phoneError" class="field-error"></span>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn btn-primary btn-block">
+              تأكيد التسجيل الآن
+            </button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>منصة حاضر لإدارة الفعاليات والتسجيل الإلكتروني — جميع الحقوق محفوظة</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/event.js"></script>
+</body>
+</html>

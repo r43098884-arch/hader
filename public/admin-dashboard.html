@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم المشرف | حاضر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="/index.html" class="brand-logo">
+        <span class="brand-mark">ح</span>
+        <span>حاضر</span>
+        <span class="brand-sub">لوحة الإدارة</span>
+      </a>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="/index.html" class="nav-link">معاينة الموقع</a>
+        <button type="button" id="logoutBtn" class="btn btn-outline btn-sm">تسجيل الخروج</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div id="authCheckingState" class="state-box">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>جاري التحقق من صلاحية الجلسة...</p>
+      </div>
+
+      <div id="dashboardRoot" class="hidden">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">إدارة الفعاليات والتسجيلات</h1>
+            <p class="text-muted-sm">
+              أنشئ فعاليات جديدة، عدّل بياناتها، وتابع قوائم المشاركين ورموز التأكيد.
+            </p>
+          </div>
+          <button type="button" id="openCreateModalBtn" class="btn btn-primary">
+            + إضافة فعالية جديدة
+          </button>
+        </div>
+
+        <div id="dashboardAlert" class="alert hidden" role="status"></div>
+
+        <section class="stats-grid" aria-label="إحصائيات الفعاليات">
+          <div class="stat-card">
+            <div class="stat-label">إجمالي الفعاليات</div>
+            <div id="statTotalEvents" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">الفعاليات القادمة</div>
+            <div id="statUpcomingEvents" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">إجمالي المسجلين</div>
+            <div id="statTotalRegistrations" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">فعاليات مكتملة السعة</div>
+            <div id="statFullEvents" class="stat-value">0</div>
+          </div>
+        </section>
+
+        <div class="admin-toolbar">
+          <div class="admin-filters">
+            <input
+              type="search"
+              id="adminSearchInput"
+              class="form-control filter-search"
+              placeholder="بحث بالعنوان أو الموقع..."
+            >
+            <select id="adminStatusFilter" class="form-control filter-select">
+              <option value="all">كل الفعاليات</option>
+              <option value="upcoming">القادمة فقط</option>
+              <option value="past">المنتهية فقط</option>
+            </select>
+          </div>
+          <button type="button" id="reloadEventsBtn" class="btn btn-outline btn-sm">تحديث القائمة</button>
+        </div>
+
+        <div id="eventsEmptyState" class="state-box hidden">
+          <h3>لا توجد فعاليات حالياً</h3>
+          <p>ابدأ بإضافة أول فعالية عبر زر "إضافة فعالية جديدة".</p>
+        </div>
+
+        <div id="eventsTableWrap" class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>الفعالية</th>
+                <th>التاريخ والوقت</th>
+                <th>الموقع</th>
+                <th>المقاعد (المسجلون / السعة)</th>
+                <th>الحالة</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="eventsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Create / Edit Event Modal -->
+  <div id="eventModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="eventModalTitle" class="modal-title">إضافة فعالية جديدة</h2>
+        <button type="button" id="closeEventModalBtn" class="btn btn-outline btn-sm">إغلاق</button>
+      </div>
+
+      <div id="eventFormError" class="alert alert-error hidden" role="alert"></div>
+
+      <form id="eventForm" novalidate>
+        <input type="hidden" id="eventIdInput">
+
+        <div class="form-group">
+          <label for="eventTitleInput" class="form-label">عنوان الفعالية</label>
+          <input type="text" id="eventTitleInput" class="form-control" required minlength="3" maxlength="150">
+        </div>
+
+        <div class="form-group">
+          <label for="eventDescInput" class="form-label">وصف الفعالية</label>
+          <textarea id="eventDescInput" class="form-control" required minlength="10" maxlength="3000"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="eventDateInput" class="form-label">التاريخ والوقت</label>
+          <input type="datetime-local" id="eventDateInput" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+          <label for="eventLocationInput" class="form-label">الموقع</label>
+          <input type="text" id="eventLocationInput" class="form-control" required minlength="2" maxlength="200">
+        </div>
+
+        <div class="form-group">
+          <label for="eventCapacityInput" class="form-label">السعة الاستيعابية</label>
+          <input type="number" id="eventCapacityInput" class="form-control" required min="1" max="100000" step="1">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancelEventModalBtn" class="btn btn-outline">إلغاء</button>
+          <button type="submit" id="saveEventBtn" class="btn btn-primary">حفظ الفعالية</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Registrations Modal -->
+  <div id="registrationsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="regModalTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="regModalTitle" class="modal-title">المسجلون في الفعالية</h2>
+          <p id="regModalSubtitle" class="text-muted-sm"></p>
+        </div>
+        <button type="button" id="closeRegModalBtn" class="btn btn-outline btn-sm">إغلاق</button>
+      </div>
+
+      <div id="regLoading" class="state-box hidden">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>جاري تحميل قائمة المسجلين...</p>
+      </div>
+
+      <div id="regError" class="alert alert-error hidden" role="alert"></div>
+
+      <div id="regEmpty" class="state-box hidden">
+        <p>لا يوجد مسجلون في هذه الفعالية حتى الآن.</p>
+      </div>
+
+      <div id="regTableWrap" class="table-responsive hidden">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>الاسم الكامل</th>
+              <th>البريد الإلكتروني</th>
+              <th>رقم الجوال</th>
+              <th>رمز التأكيد</th>
+              <th>تاريخ التسجيل</th>
+            </tr>
+          </thead>
+          <tbody id="regTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="deleteModalTitle" class="modal-title">تأكيد حذف الفعالية</h2>
+        <button type="button" id="closeDeleteModalBtn" class="btn btn-outline btn-sm">إغلاق</button>
+      </div>
+      <p id="deleteModalMessage" class="text-secondary-block"></p>
+      <div class="modal-footer">
+        <button type="button" id="cancelDeleteBtn" class="btn btn-outline">إلغاء</button>
+        <button type="button" id="confirmDeleteBtn" class="btn btn-danger">نعم، احذف الفعالية</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>منصة حاضر لإدارة الفعاليات والتسجيل الإلكتروني — جميع الحقوق محفوظة</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/admin-dashboard.js"></script>
+</body>
+</html>
